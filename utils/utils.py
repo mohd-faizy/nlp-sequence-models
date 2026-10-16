@@ -119,10 +119,13 @@ PATH_CATALOG = {
     "siamese.png": os.path.join(ROOT_DIR, "assets", "fig_16_siamese_network_architecture.png"),
     "v1v2_stacked.png": os.path.join(ROOT_DIR, "assets", "fig_17_stacked_vector_batches.png"),
     "ss_matrix.png": os.path.join(ROOT_DIR, "assets", "fig_18_similarity_matrix_hard_negatives.png"),
+    "triploss1.png": os.path.join(ROOT_DIR, "assets", "fig_19_triplet_loss_positive_pull.png"),
+    "triploss2.png": os.path.join(ROOT_DIR, "assets", "fig_20_triplet_loss_negative_push.png"),
     "C3_W4_triploss1.png": os.path.join(ROOT_DIR, "assets", "fig_19_triplet_loss_positive_pull.png"),
     "C3_W4_triploss2.png": os.path.join(ROOT_DIR, "assets", "fig_20_triplet_loss_negative_push.png"),
     "meme.png": os.path.join(ROOT_DIR, "assets", "fig_21_siamese_identical_twin_meme.png"),
 }
+
 
 
 def resolve_path(filepath, category=None):

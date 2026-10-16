@@ -229,9 +229,10 @@ The repository is organized into a modular, production-ready directory structure
   - Maps an unconstrained logit vector $z \in \mathbb{R}^C$ onto a valid probability simplex where $\sum_{i=1}^C \hat{y}_i = 1$ and $\hat{y}_i \ge 0$.
 
 <p align="center">
-  <img src="assets/fig_01_relu_activation.jpg" alt="ReLU Activation" width="40%">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="assets/fig_02_deep_neural_network_layers.jpg" alt="Deep Neural Network Architecture" width="50%">
+  <img src="assets/fig_01_relu_activation.jpg" alt="ReLU Activation" width="55%">
+</p>
+<p align="center">
+  <img src="assets/fig_02_deep_neural_network_layers.jpg" alt="Deep Neural Network Architecture" width="60%">
 </p>
 
 #### 1.4 FastText Architecture & Temporal Mean Pooling
@@ -242,6 +243,16 @@ The repository is organized into a modular, production-ready directory structure
   - Converts arbitrary-length input sequences into a standardized vector $\bar{e} \in \mathbb{R}^d$ without requiring recurrent recurrence steps.
   - Trains orders of magnitude faster than recurrent architectures while establishing a competitive baseline for document-level sentiment classification.
 - **Linear Classification Head**: Projects $\bar{e}$ through an affine transformation followed by Log-Softmax to yield sentiment class distributions.
+
+<p align="center">
+  <img src="assets/fig_03_fasttext_architecture.png" alt="FastText Architecture" width="75%">
+</p>
+<p align="center">
+  <img src="assets/fig_05_fasttext_embeddings.png" alt="FastText Word Embeddings" width="60%">
+</p>
+<p align="center">
+  <img src="assets/fig_04_fasttext_average_pooling.png" alt="Temporal Mean Pooling" width="60%">
+</p>
 
 #### 1.5 Cross-Entropy Objective & Numerical Optimization
 
@@ -262,6 +273,10 @@ The repository is organized into a modular, production-ready directory structure
   - `tl.Dense(n_classes)`: Fully connected linear projection to output class logits.
   - `tl.LogSoftmax()`: Produces normalized log-probabilities for cross-entropy optimization.
 - **Training Abstractions**: Orchestrated through `trax.supervised.training.Loop` with `TrainTask` (Adam optimizer, cross-entropy cost) and `EvalTask` (accuracy evaluation and checkpoint persistence).
+
+<p align="center">
+  <img src="assets/fig_06_trax_dense_model.png" alt="Trax Dense Sentiment Classifier Topology" width="70%">
+</p>
 
 ---
 
@@ -336,6 +351,16 @@ The repository is organized into a modular, production-ready directory structure
   - **Subword & Morphological Sensitivity**: Learns stems, affixes, punctuation, and author-specific linguistic patterns directly.
   - **Temperature Sampling**: Generates text by scaling logits $P(w_i) \propto \exp(z_i / T)$ ($T < 1.0$ for focused, high-likelihood generation; $T \ge 1.0$ for diverse, creative exploration).
 
+<p align="center">
+  <img src="assets/fig_09_gru_language_model.png" alt="GRU Language Model" width="75%">
+</p>
+<p align="center">
+  <img src="assets/fig_10_william_shakespeare.png" alt="William Shakespeare Corpus" width="35%">
+</p>
+<p align="center">
+  <img src="assets/fig_11_character_ngrams_pipeline.png" alt="Character N-grams Data Pipeline" width="75%">
+</p>
+
 ---
 
 <a id="part-3-lstms--named-entity-recognition-ner"></a>
@@ -352,6 +377,10 @@ The repository is organized into a modular, production-ready directory structure
   - `I-<TYPE>`: Identifies continuing inside tokens within an entity span (e.g., `United` [`B-geo`] `States` [`I-geo`]).
   - `O`: Identifies outside tokens not belonging to any recognized entity span.
 - **Information Extraction Value**: Automatically parses unstructured textual documents into structured knowledge bases, entity relation graphs, and downstream search indices.
+
+<p align="center">
+  <img src="assets/fig_13_named_entity_recognition_pipeline.png" alt="Named Entity Recognition Pipeline" width="75%">
+</p>
 
 #### 3.2 Vanishing Gradients & Activation Saturation
 
@@ -396,9 +425,10 @@ The repository is organized into a modular, production-ready directory structure
      - Delivers the active hidden representation to the next recurrent step and the sequence classification head.
 
 <p align="center">
-  <img src="assets/fig_14_lstm_layer_architecture.png" alt="LSTM Architecture" width="50%">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="assets/fig_15_ner_lstm_classifier_flow.png" alt="NER LSTM Flow" width="45%">
+  <img src="assets/fig_14_lstm_layer_architecture.png" alt="LSTM Architecture" width="70%">
+</p>
+<p align="center">
+  <img src="assets/fig_15_ner_lstm_classifier_flow.png" alt="NER LSTM Flow" width="65%">
 </p>
 
 #### 3.4 NER Sequence Tagging Pipeline in Trax
@@ -436,7 +466,10 @@ The repository is organized into a modular, production-ready directory structure
   - Guarantees identical sentences map to exact identical coordinates ($s(q, q) = 1.0$).
 
 <p align="center">
-  <img src="assets/fig_16_siamese_network_architecture.png" alt="Siamese Twin Architecture" width="55%">
+  <img src="assets/fig_16_siamese_network_architecture.png" alt="Siamese Twin Architecture" width="65%">
+</p>
+<p align="center">
+  <img src="assets/fig_21_siamese_identical_twin_meme.png" alt="Siamese Question Deduplication Intuition" width="50%">
 </p>
 
 #### 4.2 Vector Normalization & Cosine Similarity
@@ -467,7 +500,10 @@ The repository is organized into a modular, production-ready directory structure
   - Forces the network to refine fine-grained semantic boundaries between subtly different questions.
 
 <p align="center">
-  <img src="assets/fig_18_similarity_matrix_hard_negatives.png" alt="Cosine Similarity Matrix & Hard Negatives" width="45%">
+  <img src="assets/fig_17_stacked_vector_batches.png" alt="Stacked Batch Vector Representations" width="60%">
+</p>
+<p align="center">
+  <img src="assets/fig_18_similarity_matrix_hard_negatives.png" alt="Cosine Similarity Matrix & Hard Negatives" width="55%">
 </p>
 
 #### 4.4 Modified Triplet Loss Formulation
@@ -485,9 +521,10 @@ The repository is organized into a modular, production-ready directory structure
   - Guarantees positive pairs are pulled together while negative pairs are repelled past distance margin $\alpha$.
 
 <p align="center">
-  <img src="assets/fig_19_triplet_loss_positive_pull.png" alt="Positive Attraction" width="45%">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="assets/fig_20_triplet_loss_negative_push.png" alt="Negative Repulsion" width="45%">
+  <img src="assets/fig_19_triplet_loss_positive_pull.png" alt="Positive Attraction" width="65%">
+</p>
+<p align="center">
+  <img src="assets/fig_20_triplet_loss_negative_push.png" alt="Negative Repulsion" width="65%">
 </p>
 
 #### 4.5 Trax Siamese Architecture Pipeline
